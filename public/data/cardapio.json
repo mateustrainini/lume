@@ -1,0 +1,7 @@
+[
+  {"categoria":"Couvert","nome":"Pães da casa","descricao":"Challah e focaccia, com manteiga com flor de sal.","preco":null},
+  {"categoria":"Couvert","nome":"Queijos","descricao":"Provolone, queijo de cabra e coalhada.","preco":null},
+  {"categoria":"Entradas","nome":"Prato de exemplo","descricao":"Descrição do prato.","preco":99},
+  {"categoria":"Principais","nome":"Prato de exemplo","descricao":"Descrição do prato.","preco":99},
+  {"categoria":"Sobremesas","nome":"Prato de exemplo","descricao":"Descrição do prato.","preco":99}
+]

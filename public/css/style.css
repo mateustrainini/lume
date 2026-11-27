@@ -1,0 +1,63 @@
+:root {
+  --verde: #14302a; --verde-fundo: #0e231f;
+  --luz: #f0b45a; --linho: #e9e0cc;
+  --x: 70vw; --y: 30vh;
+}
+* { box-sizing: border-box; }
+html { background: var(--verde-fundo); }
+body {
+  margin: 0; color: var(--linho);
+  font: 1.0625rem/1.6 'Figtree', sans-serif;
+  background: radial-gradient(circle 420px at var(--x) var(--y), rgba(240,180,90,.22), transparent 70%), var(--verde-fundo);
+  background-attachment: fixed; min-height: 100vh;
+}
+/* Padrão de ladrilho: só aparece perto da luz */
+.ladrilho {
+  position: fixed; inset: 0; pointer-events: none; opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23f0b45a' stroke-width='1.2'%3E%3Cpath d='M0 40a40 40 0 0 0 40-40M80 40a40 40 0 0 1-40-40M0 40a40 40 0 0 1 40 40M80 40a40 40 0 0 0-40 40'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(circle 280px at var(--x) var(--y), #000, transparent);
+          mask-image: radial-gradient(circle 280px at var(--x) var(--y), #000, transparent);
+}
+a { color: var(--luz); }
+h1, h2, .marca, .nome-grande { font-family: 'Fraunces', serif; font-weight: 300; line-height: 1.05; }
+.topo, main, .rodape { position: relative; max-width: 72rem; margin: 0 auto; padding-inline: 1.5rem; }
+.topo { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; padding-block: 1.5rem; }
+.marca { font-size: 1.6rem; text-decoration: none; color: var(--linho); }
+.topo nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.topo nav a { color: var(--linho); text-decoration: none; padding-block: .25rem; border-bottom: 2px solid transparent; }
+.topo nav a:hover, .topo nav a[aria-current] { border-color: var(--luz); }
+a:focus-visible { outline: 2px solid var(--luz); outline-offset: 3px; }
+
+.hero { min-height: 78vh; display: flex; flex-direction: column; justify-content: flex-end; gap: 2rem; padding-bottom: 3rem; }
+.nome-grande { font-size: clamp(6rem, 26vw, 21rem); margin: 0; letter-spacing: -.03em; animation: acender 1.6s ease-out; }
+.hero-texto { max-width: 26rem; margin-left: auto; }
+.hero-texto p { font-size: 1.25rem; margin: 0 0 1.25rem; }
+.botao { display: inline-block; background: var(--luz); color: var(--verde-fundo); font-weight: 600; text-decoration: none; padding: .8rem 1.4rem; border-radius: 2px; }
+.botao:hover { background: var(--linho); }
+@keyframes acender { from { opacity: 0; filter: blur(14px); } to { opacity: 1; filter: blur(0); } }
+
+.bloco { padding-block: 3rem; max-width: 40rem; }
+.bloco h1 { font-size: clamp(2.5rem, 7vw, 4rem); margin: 0 0 2rem; }
+.bloco h2 { font-size: 1.9rem; margin: 0 0 .75rem; }
+
+.categoria { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem 2rem; padding-block: 1.75rem; border-top: 1px solid rgba(233,224,204,.2); }
+.categoria ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.categoria p { margin: .15rem 0 0; opacity: .8; }
+.linha { display: flex; align-items: baseline; gap: .6rem; }
+.linha::after { content: ''; order: 1; flex: 1; border-bottom: 1px dotted rgba(233,224,204,.4); }
+.preco { order: 2; }
+.bloco:has(.categoria) { max-width: 52rem; }
+
+.rodape { padding-block: 3rem 2rem; font-size: .95rem; opacity: .85; }
+.rodape p { margin: .2rem 0; }
+
+/* Formulário de reservas */
+form { display: grid; gap: 1rem; max-width: 28rem; }
+label { display: grid; gap: .3rem; }
+input, textarea { font: inherit; color: var(--linho); color-scheme: dark; background: rgba(233,224,204,.08); border: 1px solid rgba(233,224,204,.35); padding: .65rem .8rem; border-radius: 2px; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--luz); outline-offset: 2px; }
+button.botao { border: 0; cursor: pointer; font: inherit; font-weight: 600; justify-self: start; }
+#msg { min-height: 1.5rem; margin: 0; }
+
+@media (max-width: 600px) { .categoria { grid-template-columns: 1fr; } .hero-texto { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .nome-grande { animation: none; } }

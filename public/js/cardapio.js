@@ -1,4 +1,4 @@
-// Busca o cardápio na API; se ela não responder (ex.: teste local), usa data/cardapio.json
+// Busca o cardápio na API (Supabase); sem fallback local
 var lista = document.getElementById('lista');
 
 function el(tag, texto, classe) {
@@ -10,8 +10,10 @@ function el(tag, texto, classe) {
 
 function buscar() {
   return fetch('/api/cardapio')
-    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-    .catch(function () { return fetch('data/cardapio.json').then(function (r) { return r.json(); }); });
+    .then(function (r) {
+      if (!r.ok) throw new Error('Erro ' + r.status);
+      return r.json();
+    });
 }
 
 buscar().then(function (pratos) {
@@ -35,5 +37,5 @@ buscar().then(function (pratos) {
     lista.appendChild(bloco);
   });
 }).catch(function () {
-  lista.textContent = 'Não foi possível carregar o cardápio. Tente de novo em instantes.';
+  lista.textContent = 'Falha ao carregar o cardápio. Verifique a conexão ou tente novamente mais tarde.';
 });

@@ -9,7 +9,7 @@ A identidade visual gira em torno do nome: o fundo é escuro e uma luz âmbar ac
 ## Funcionalidades
 
 - Páginas: Início, Cardápio, O Lume, Reservas e Contato
-- Cardápio carregado do banco de dados, com versão reserva em JSON caso a API não responda
+- Cardápio carregado do banco de dados
 - Formulário de reservas com validação no front e no back
 - Layout responsivo, foco visível no teclado e animação reduzida para quem prefere
 - Cabeçalho e rodapé compartilhados entre as páginas
@@ -29,7 +29,6 @@ lume/
 │   ├── index.html, cardapio.html, reservas.html, o-lume.html, contato.html
 │   ├── css/style.css
 │   ├── js/                  layout.js, luz.js, cardapio.js, reservas.js
-│   └── data/cardapio.json   cardápio reserva
 ├── api/                     cada arquivo vira uma rota
 │   ├── _supabase.js         conexão com o Supabase
 │   ├── cardapio.js          GET  /api/cardapio

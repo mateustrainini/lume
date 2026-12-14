@@ -23,7 +23,7 @@ const supabase = createClient(
 
 // -------- ROTAS API --------
 
-// GET /api/cardapio
+// =================== GET /api/cardapio ===================
 app.get('/api/cardapio', async (req, res) => {
   const { data, error } = await supabase
     .from('pratos')
@@ -35,7 +35,19 @@ app.get('/api/cardapio', async (req, res) => {
   res.json(data);
 });
 
-// POST /api/reservas
+// =================== GET /api/bebidas ===================
+app.get('/api/bebidas', async (req, res) => {
+  const { data, error } = await supabase
+    .from('bebidas')
+    .select('categoria, nome, descricao, preco')
+    .eq('ativo', true)
+    .order('ordem');
+
+  if (error) return res.status(500).json({ erro: 'Erro ao buscar o cardápio de bebidas.' });
+  res.json(data);
+});
+
+// =================== POST /api/reservas ===================
 app.post('/api/reservas', async (req, res) => {
   const { nome, telefone, data, horario, pessoas, observacoes } = req.body || {};
 
@@ -54,6 +66,24 @@ app.post('/api/reservas', async (req, res) => {
   });
 
   if (error) return res.status(500).json({ erro: 'Não foi possível salvar a reserva.' });
+  res.status(201).json({ ok: true });
+});
+
+// =================== POST /api/contato ==========================
+app.post('/api/contato', async (req, res) => {
+  const { nome, telefone, mensagem } = req.body || {};
+
+  if (!nome || !telefone || !mensagem) {
+    return res.status(400).json({ erro: 'Preencha nome, telefone e mensagem.' });
+  }
+
+  const { error } = await supabase.from('contatos').insert({
+    nome,
+    telefone,
+    mensagem,
+  });
+
+  if (error) return res.status(500).json({ erro: 'Não foi possível salvar a mensagem.' });
   res.status(201).json({ ok: true });
 });
 

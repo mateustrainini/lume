@@ -1,9 +1,10 @@
-let form = document.getElementById('form-reserva');
+let form = document.getElementById('form-contato');
 let msg = document.getElementById('msg');
 
 form.addEventListener('submit', e => {
     e.preventDefault();
 
+    msg.classList.remove('success', 'error');
     msg.textContent = "Enviando..."
 
     let dados = {
@@ -16,18 +17,22 @@ form.addEventListener('submit', e => {
 
     fetch('/api/contato', {
         method: "POST",
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(dados)
     })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(res => {
             if (res.ok) {
-                msg.id += "success";
-                msg.textContent = 'Mensagem enviada. O restaurante responderá em breve!';
+                msg.classList.add('success');
+                msg.textContent = 'Mensagem enviada. Obrigado pelo contato!';
                 form.reset();
             } else {
-                msg.id += "error";
+                msg.classList.add('error');
                 msg.textContent = res.j.erro || 'Erro ao enviar.';
             }
         })
-        .catch(function () { msg.textContent = 'Sem conexão com o servidor. Tente de novo ou ligue para o restaurante.'; });
+        .catch(function () {
+            msg.classList.add('error');
+            msg.textContent = 'Sem conexão com o servidor. Tente de novo ou ligue para o restaurante.';
+        });
 })

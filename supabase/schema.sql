@@ -21,9 +21,19 @@ create table reservas (
   criado_em timestamptz default now()
 );
 
+create table contatos (
+  id bigint generated always as identity primary key,
+  nome text not null,
+  telefone text not null,
+  mensagem text not null,
+  status text not null default 'pendente',
+  criado_em timestamptz default now()
+);
+
 -- Ninguém acessa direto pelo navegador: só o nosso back (chave de serviço)
 alter table pratos enable row level security;
 alter table reservas enable row level security;
+alter table contatos enable row level security;
 
 insert into pratos (categoria, nome, descricao, ordem) values
   ('Entrada', 'O ovo', 'Cozido a 64 °C por 1 hora. Acompanha espuma trufada de batata e areia de presunto cru maturado.', 1),

@@ -351,13 +351,15 @@ button.botao {
     min-height: 1.5rem;
     margin: 0;
 }
-#msg #success{
-  color: #00da91;
+#msg.success {
+    color: #00da91;
 }
-#msg #error{
-  color: #ce0000;
+
+#msg.error {
+    color: #ce0000;
 }
- @media (max-width: 600px) {
+
+@media (max-width: 600px) {
     .categoria {
         grid-template-columns: 1fr;
     }
